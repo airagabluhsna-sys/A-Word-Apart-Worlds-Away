@@ -1,7 +1,7 @@
 """In-context two-hop controls on local Ollama models (seen_never_said/eval/textonly.py).
 
-    PYTHONIOENCODING=utf-8 py -3.13 offline/ollama_icl.py qwen2.5:0.5b-instruct qwen2.5:1.5b-instruct ...
-    -> kaggle/out/offline/icl_<model>.jsonl (one row per probe and layout; resumable)
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/ollama_icl.py qwen2.5:0.5b-instruct qwen2.5:1.5b-instruct ...
+    -> outputs/offline/icl_<model>.jsonl (one row per probe and layout; resumable)
 
 The field guide is the prompt prefix, identical across a layout's probes, so Ollama's prompt cache keeps the
 per-call cost to the question.
@@ -51,7 +51,7 @@ def name_of(model, prompt):
 def main(models):
     root = ROOT / "data" / "tier0_pilot"
     concepts = data.load_concepts(root)
-    out_dir = ROOT / "kaggle" / "out" / "offline"
+    out_dir = ROOT / "outputs" / "offline"
     out_dir.mkdir(parents=True, exist_ok=True)
     for model in models:
         f = out_dir / f"icl_{model.replace(':', '_').replace('/', '_')}.jsonl"

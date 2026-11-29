@@ -1,8 +1,12 @@
+"""Direction-of-storage table: description -> name accuracy for T (name first), Tr (name last) and V runs.
+
+    py -3 analysis/direction_table.py      (reads outputs/eval_describe1, eval_dir1, eval_dir2)
+"""
 import json,collections,random
 files=['eval_describe1','eval_dir1','eval_dir2']
 runs=collections.defaultdict(list); base={}
 for f in files:
-    for l in open(f'kaggle/out/{f}/eval_adapters.jsonl'):
+    for l in open(f'outputs/{f}/eval_adapters.jsonl'):
         r=json.loads(l)
         if 'scores' not in r: continue
         if r['run'].startswith('base'): base[(r['seed'],r['id'])]=r['scores']; continue

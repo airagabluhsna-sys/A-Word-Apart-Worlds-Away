@@ -1,6 +1,6 @@
 """Summarise read-out runs side by side.
 
-    py -3.11 kaggle/analyze.py kaggle/out/readout_v2 kaggle/out/probe_v1 [--save rates.json]
+    py -3.11 analysis/readout_rates.py outputs/readout_v2 outputs/probe_v1 [--save rates.json]
 
 Visible attributes: accuracy, with chance (1 / number of options) beside it.
 Hidden attributes:  how often the answer is "can't tell", the neutral default,

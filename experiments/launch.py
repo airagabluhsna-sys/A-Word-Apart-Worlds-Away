@@ -1,7 +1,7 @@
 """Upload a built dataset to Kaggle and launch a kernel on it.
 
-    py -3.11 kaggle/push.py --data data/tier0_pilot --kernel kaggle/readout
-    py -3.11 kaggle/push.py --kernel kaggle/readout --skip-data        # re-run only
+    py -3.11 experiments/launch.py --data data/tier0_pilot --kernel experiments/readout
+    py -3.11 experiments/launch.py --kernel experiments/readout --skip-data        # re-run only
 
 The dataset ships with a copy of the generator package so kernels can import
 the ontology. "USERNAME" in kernel-metadata.json is filled from the Kaggle
@@ -158,7 +158,7 @@ def main():
         kid = push_kernel(REPO / args.kernel, user, tmp, args.name, args.set, extra, args.wait_slot,
                           args.kernel_source)
     print(f"launched {kid}\n  status: py -3.11 -m kaggle.cli kernels status {kid}"
-          f"\n  output: py -3.11 -m kaggle.cli kernels output {kid} -p kaggle/out/{kid.split('/')[1]}")
+          f"\n  output: py -3.11 -m kaggle.cli kernels output {kid} -p outputs/{kid.split('/')[1]}")
 
 
 if __name__ == "__main__":

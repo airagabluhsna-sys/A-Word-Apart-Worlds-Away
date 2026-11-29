@@ -6,7 +6,7 @@ Writes to out:
   bridge.jsonl     likelihood rows, one per (model, probe); swap rows carry "swap_layer"
   namelens_<tag>.npz logit lens at each test name's first token after "This is a", picture and description
   states_<tag>.npz last-position states of the representation prompts (every other layer, float16),
-                   analysed on CPU afterwards (report/bridge_analysis.py)
+                   analysed on CPU afterwards (eval/bridge.py rep_analysis, via analysis/build.py)
 Families run only where they test something (FAMILIES); every family also runs on the untaught model.
 """
 

@@ -1,4 +1,4 @@
-"""In-context teaching (proposal §6.2): teaching examples go in the prompt, no training.
+"""In-context teaching: teaching examples go in the prompt, no training.
 
 Each question gets its own context: K teaching examples of every concept the
 question involves (its concept, the other concept of an L2 pair, the names

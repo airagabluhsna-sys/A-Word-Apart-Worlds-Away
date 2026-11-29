@@ -1,9 +1,13 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# generated data (rebuild with seen_never_said.generator.build)
 data/*/images/
-data/real_raw/
 data/*/items_*.jsonl
-kaggle/out/
+data/real_raw/
+
+# run outputs and generated reports
+outputs/
+analysis/site/
 *.zip
-report/site/

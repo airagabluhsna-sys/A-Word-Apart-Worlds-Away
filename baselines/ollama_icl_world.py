@@ -1,13 +1,13 @@
 """World size in the text-only in-context control: is the split-guide failure interference?
 
 The 20 test creatures are split into worlds of k (2, 5 or 10); each world's field guide holds only its own
-creatures, split or colocated (seen_never_said/eval/textonly.py). The k = 30 point is offline/ollama_icl.py
+creatures, split or colocated (seen_never_said/eval/textonly.py). The k = 30 point is baselines/ollama_icl.py
 (all creatures, distractors included). Prediction (10 Nov): hop1 and hop2 stay high at every k; with a split
 guide the silent question falls as k grows (more candidates to resolve before the fact lookup), while with a
 colocated guide it falls less.
 
-    PYTHONIOENCODING=utf-8 py -3.13 offline/ollama_icl_world.py qwen2.5:3b-instruct
-    -> kaggle/out/offline/iclworld_<model>.jsonl (resumable)
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/ollama_icl_world.py qwen2.5:3b-instruct
+    -> outputs/offline/iclworld_<model>.jsonl (resumable)
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "offline"))
+sys.path.insert(0, str(ROOT / "baselines"))
 from ollama_icl import gen, name_of, score  # noqa: E402
 from seen_never_said.eval import textonly as X  # noqa: E402
 from seen_never_said.teach import data  # noqa: E402
@@ -36,7 +36,7 @@ def worlds(test, k, seed=0):
 def main(model):
     concepts = data.load_concepts(ROOT / "data" / "tier0_pilot")
     test = [c for c in concepts if c["role"] == "test"]
-    f = ROOT / "kaggle" / "out" / "offline" / f"iclworld_{model.replace(':', '_').replace('/', '_')}.jsonl"
+    f = ROOT / "outputs" / "offline" / f"iclworld_{model.replace(':', '_').replace('/', '_')}.jsonl"
     done = set()
     if f.exists():
         done = {(r["k"], r["layout"], r["kind"], r["concept"], r["attr"]) for r in map(json.loads, open(f, encoding="utf-8"))}

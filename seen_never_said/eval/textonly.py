@@ -1,4 +1,4 @@
-"""Text-only controls for the cross-modal results (offline, 2026-11-09).
+"""Text-only controls for the cross-modal results (run by the scripts in baselines/).
 
 The split regime S stores picture -> name (pictures) and name -> property (text); a silent question about a
 picture fails although both hops are near ceiling. Is that failure about *stored* knowledge, or about the task?

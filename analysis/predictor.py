@@ -9,7 +9,7 @@
 3. freq_section      Word frequency as a natural dose: for real concepts, Zipf frequency of the real word against
                      how early the untaught model produces it and the silent accuracy in K and A.
 
-Called from report/build.py with its helpers (H); numbers land in N / T and paper/numbers.tex. Writes the figure
+Called from analysis/build.py with its helpers (H); numbers land in N / T and paper/numbers.tex. Writes the figure
 paper/fig/predictor.{pdf,png} when the real-photo lens files exist (creatures only otherwise).
 """
 
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "kaggle" / "out"
+OUT = ROOT / "outputs"
 FIG = ROOT / "paper" / "fig"
 RNG = np.random.default_rng(20261110)
 B = 4000
@@ -363,7 +363,7 @@ def freq_section(N, T, H):
 
 # ------------------------------------------------------------------------------------------- 4. world size
 def world_section(N, T, H):
-    """Text-only in-context control by world size (offline/ollama_icl_world.py; k = 30 from offline/ollama_icl.py)."""
+    """Text-only in-context control by world size (baselines/ollama_icl_world.py; k = 30 from baselines/ollama_icl.py)."""
     from seen_never_said.generator.ontology import VALUES
     R = _jsonl(OUT / "offline" / "iclworld_qwen2.5_3b-instruct.jsonl")
     full = [dict(r, k=30) for r in _jsonl(OUT / "offline" / "icl_qwen2.5_3b-instruct.jsonl")
@@ -390,7 +390,7 @@ def world_section(N, T, H):
 
 
 def multihop_section(N, T, H):
-    """From two to three hops, text only, in context (offline/ollama_icl_multihop.py)."""
+    """From two to three hops, text only, in context (baselines/ollama_icl_multihop.py)."""
     from seen_never_said.generator.ontology import VALUES
     R = _jsonl(OUT / "offline" / "iclmulti_qwen2.5_3b-instruct.jsonl")
     kinds = [("hop1", "description → name", "links"), ("hopR", "name → companion", "links"),

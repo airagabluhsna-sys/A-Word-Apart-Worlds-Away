@@ -1,6 +1,6 @@
-"""Transfer report for teaching runs (proposal §7.4).
+"""Transfer report for teaching runs.
 
-    py -3.11 kaggle/teach_report.py RUN_DIR ... [--adapters eval_adapters.jsonl ...]
+    py -3.11 analysis/teach_report.py RUN_DIR ... [--adapters eval_adapters.jsonl ...]
 
 A run dir holds eval.jsonl and run.json (seen_never_said/teach/run.py); epoch 0 is
 the no-teaching baseline and the last epoch the result. eval_adapters.jsonl

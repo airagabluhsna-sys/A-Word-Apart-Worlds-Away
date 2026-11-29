@@ -1,15 +1,15 @@
 """Kaggle notebook for running the label-distillation jobs by hand from the Kaggle website.
 
-    py -3 kaggle/make_kaggle_nb.py   -> kaggle/snsaid_kaggle.ipynb
+    py -3 experiments/notebook/make_notebook.py   -> outputs/snsaid_kaggle.ipynb
 
-Upload kaggle/snsaid_gpu_bundle.zip as a private dataset, import this notebook, attach the dataset, set
+Upload outputs/snsaid_gpu_bundle.zip as a private dataset, import this notebook, attach the dataset, set
 Accelerator = GPU T4 x2 and Internet = on, and Run All. teach.py finds data, code and adapters anywhere under
 /kaggle/input, so the dataset's nesting does not matter.
 """
 import json
 from pathlib import Path
 
-R = Path(__file__).resolve().parents[1]
+R = Path(__file__).resolve().parents[2]
 cells = [
     ("markdown",
      "# Label distillation (3 jobs)\n\n"
@@ -46,6 +46,6 @@ nb = {"nbformat": 4, "nbformat_minor": 5,
       "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
       "cells": [{"cell_type": t, "metadata": {}, "source": src.splitlines(keepends=True),
                  **({"outputs": [], "execution_count": None} if t == "code" else {})} for t, src in cells]}
-out = R / "kaggle" / "snsaid_kaggle.ipynb"
+out = R / "outputs" / "snsaid_kaggle.ipynb"
 out.write_text(json.dumps(nb, indent=1), encoding="utf-8")
 print(out)

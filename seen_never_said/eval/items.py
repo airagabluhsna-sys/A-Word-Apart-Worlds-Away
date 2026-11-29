@@ -1,6 +1,6 @@
 """Evaluation items for taught concepts: multiple choice, scored by answer-letter logits.
 
-Two probe families, one per direction (proposal §7.2):
+Two probe families, one per direction:
   text  - text-only questions that name the concept ("What color is a kusnib?"),
           levels L1 recall, L2 comparison, L3 inference, L4 composition/negation
   image - one held-out image, no name: "What is this creature called?" (L1)
@@ -197,7 +197,7 @@ def build_items(concepts, heldout_images, seed=0):
 
 
 # Known concepts, asked before and after teaching: a drop means teaching damaged
-# what the model already knew (proposal §6.4, a cheap stand-in for the general suite).
+# what the model already knew (a cheap stand-in for the general suite).
 ANCHORS = [
     ("What color is a banana?", "yellow", ["red", "blue", "purple"]),
     ("How many legs does a spider have?", "eight", ["two", "four", "six"]),
