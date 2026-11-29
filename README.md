@@ -96,14 +96,3 @@ probes.
    reading it out early, or training the model to name what it sees first all
    restore the answer. Distilling a printed name into the clean picture helps
    only when the vision encoder is trained too.
-
-## Citation
-
-```bibtex
-@inproceedings{anonymous2026wordapart,
-  title     = {A Word Apart, Worlds Away: The Cross-Modal Two-Hop Curse in Vision-Language Models},
-  author    = {Anonymous},
-  booktitle = {Under review},
-  year      = {2026}
-}
-```
