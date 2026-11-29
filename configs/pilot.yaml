@@ -12,7 +12,7 @@ image_size: 448        # multiple of 28 for Qwen-VL patching
 # S-neutral / S-random draw them as a fixed default / a random value (ablations).
 regimes: [V, T, S, S-neutral, S-random]
 s_always_visual: [shape, pattern, material]   # can't be hidden by absence
-# chosen by the silence audit (kaggle/silence_audit.py); these are also the code defaults
+
 absence: {color: creature_gray, legs: grass}
 size_reference: matched
 max_abs_symbolism: 0.2
