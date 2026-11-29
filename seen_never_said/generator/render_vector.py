@@ -221,7 +221,7 @@ def _draw_eyes(canvas, bbox, mask):
 #          diet colors); creature_gray grays only the creature, from a random hue
 #          so the gray level carries nothing
 ABSENCE_STYLES = {"color": ["grayscale", "bw_photo", "creature_gray"], "legs": ["wall", "grass"]}
-# Chosen by the silence audit (kaggle/silence_audit.py, Qwen2.5-VL-3B and -7B,
+# Chosen by the silence audit (analysis/silence_audit.py, Qwen2.5-VL-3B and -7B,
 # 2026-10-29): all color styles read as "grey" about equally, but only
 # creature_gray leaves habitat and diet readable (collateral ~0 vs ~0.15);
 # grass and wall tie for legs.

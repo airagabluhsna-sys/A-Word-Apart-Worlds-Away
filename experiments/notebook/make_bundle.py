@@ -1,6 +1,6 @@
 """Bundle everything a GPU machine needs to run teach.py jobs outside Kaggle (Colab, a lab server, ...).
 
-    py -3 kaggle/gpu_bundle.py        -> kaggle/snsaid_gpu_bundle.zip  (+ kaggle/snsaid_gpu.ipynb)
+    py -3 experiments/notebook/make_bundle.py        -> outputs/snsaid_gpu_bundle.zip  (+ outputs/snsaid_gpu.ipynb)
 
 The zip recreates Kaggle's layout, so teach.py runs unchanged:
   kaggle/input/snsaid-tier0-pilot/      the creatures (data/tier0_pilot)
@@ -13,8 +13,8 @@ import json
 import zipfile
 from pathlib import Path
 
-R = Path(__file__).resolve().parents[1]
-OUT = R / "kaggle" / "snsaid_gpu_bundle.zip"
+R = Path(__file__).resolve().parents[2]
+OUT = R / "outputs" / "snsaid_gpu_bundle.zip"
 
 
 def add_tree(z, src, dst, skip=("__pycache__",)):
@@ -27,10 +27,10 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_STORED) as z:          # pictures and
     add_tree(z, R / "data" / "tier0_pilot", "kaggle/input/snsaid-tier0-pilot", skip=("__pycache__", "sheets"))
     add_tree(z, R / "seen_never_said", "kaggle/input/snsaid-code/seen_never_said")
     for s in (0, 1, 2):
-        d = R / "kaggle" / "out" / f"teach3_s_s{s}"
+        d = R / "outputs" / f"teach3_s_s{s}"
         z.write(d / "run.json", f"kaggle/input/snsaid-s-adapters/teach3_s_s{s}/run.json")
         add_tree(z, d / "adapter", f"kaggle/input/snsaid-s-adapters/teach3_s_s{s}/adapter")
-    z.write(R / "kaggle" / "teach" / "teach.py", "teach.py")
+    z.write(R / "experiments" / "teach" / "teach.py", "teach.py")
 print(f"{OUT} ({OUT.stat().st_size / 2**20:.0f} MB)")
 
 # ---- Colab notebook
@@ -66,5 +66,5 @@ nb = {"nbformat": 4, "nbformat_minor": 5,
       "metadata": {"accelerator": "GPU", "kernelspec": {"name": "python3", "display_name": "Python 3"}},
       "cells": [{"cell_type": t, "metadata": {}, "source": src.splitlines(keepends=True),
                  **({"outputs": [], "execution_count": None} if t == "code" else {})} for t, src in cells]}
-(R / "kaggle" / "snsaid_gpu.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
-print(R / "kaggle" / "snsaid_gpu.ipynb")
+(R / "outputs" / "snsaid_gpu.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
+print(R / "outputs" / "snsaid_gpu.ipynb")

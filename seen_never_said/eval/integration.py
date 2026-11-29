@@ -10,7 +10,7 @@ true/false statements in the same format, so accuracies are comparable:
   part "VT" - the conjunction; true for half the pairs, otherwise exactly one
               conjunct is false (V-part or T-part, alternating)
 
-B = Acc(VT) - Acc(V) * Acc(T) (proposal §7.4): B >= 0 means the two halves
+B = Acc(VT) - Acc(V) * Acc(T): B >= 0 means the two halves
 are combined at least as well as independent use of each would give. The
 items exist for every regime (the split is defined per concept), so V- and
 T-taught runs give the reference values for the same statements.

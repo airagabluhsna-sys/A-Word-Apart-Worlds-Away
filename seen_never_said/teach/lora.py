@@ -1,4 +1,4 @@
-"""LoRA teaching to matched mastery (proposal §6.2-6.3).
+"""LoRA teaching to matched mastery.
 
 Train on one regime's examples, check in-modality mastery on held-out items after
 every epoch, and stop at the first epoch that reaches the threshold. The test set

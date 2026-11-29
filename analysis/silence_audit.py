@@ -1,6 +1,6 @@
 """Observer-relative silence audit: choose how to hide each attribute.
 
-    py -3.11 kaggle/silence_audit.py kaggle/out/audit_3b kaggle/out/audit_7b
+    py -3.11 analysis/silence_audit.py outputs/audit_3b outputs/audit_7b
 
 An image is *silent* about attribute a for model m when it carries no usable
 information about a's true value, does not push m toward any one value, and
@@ -153,7 +153,7 @@ def main(runs, blind=()):
 
 
 if __name__ == "__main__":
-    # py -3.11 kaggle/silence_audit.py RUN_3B RUN_7B [--blind BLIND_3B BLIND_7B]
+    # py -3.11 analysis/silence_audit.py RUN_3B RUN_7B [--blind BLIND_3B BLIND_7B]
     args = sys.argv[1:]
     blind = []
     if "--blind" in args:

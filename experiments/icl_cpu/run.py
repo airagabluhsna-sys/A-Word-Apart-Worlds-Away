@@ -1,7 +1,7 @@
-"""CPU kernel: the Ollama in-context controls (offline/*.py) on Kaggle instead of the local machine.
+"""CPU kernel: the Ollama in-context controls (baselines/*.py) on Kaggle instead of the local machine.
 
-Settings (push.py --set): MODEL=qwen2.5vl:3b  SCRIPT=ollama_vlm_icl.py  ARGS="all"
-Attached datasets: snsaid-tier0-pilot, snsaid-real-v1, snsaid-code, snsaid-offline (offline/*.py and any partial
+Settings (launch.py --set): MODEL=qwen2.5vl:3b  SCRIPT=ollama_vlm_icl.py  ARGS="all"
+Attached datasets: snsaid-tier0-pilot, snsaid-real-v1, snsaid-code, snsaid-offline (baselines/*.py and any partial
 result files, so a run resumes where the last one stopped). Results are written straight into
 /kaggle/working/offline/, so a run cut off at the 12 h limit still keeps every finished row.
 """
@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 env = os.environ.get
-ROOT = Path("/kaggle/tmp/root")                       # mirrors the repo layout the offline scripts expect
+ROOT = Path("/kaggle/tmp/root")                       # mirrors the repo layout the baseline scripts expect
 OUT = Path("/kaggle/working/offline")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -51,12 +51,12 @@ if not code:
     code = [Path(p).parents[1] for p in glob.glob("/kaggle/tmp/code_zip/**/teach/run.py", recursive=True)]
 shutil.copytree(code[0], ROOT / "seen_never_said", dirs_exist_ok=True)
 off = [Path(p).parent for p in glob.glob("/kaggle/input/**/ollama_vlm_icl.py", recursive=True)][0]
-shutil.copytree(off, ROOT / "offline", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.jsonl"))
+shutil.copytree(off, ROOT / "baselines", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.jsonl"))
 for f in glob.glob(str(off) + "/**/*.jsonl", recursive=True):          # partial results: resume
     if not (OUT / Path(f).name).exists():
         shutil.copy(f, OUT / Path(f).name)
-(ROOT / "kaggle" / "out").mkdir(parents=True, exist_ok=True)
-os.symlink(OUT, ROOT / "kaggle" / "out" / "offline")
+(ROOT / "outputs").mkdir(parents=True, exist_ok=True)
+os.symlink(OUT, ROOT / "outputs" / "offline")
 print("root ready:", sorted(p.name for p in ROOT.iterdir()), "| resumed:", sorted(p.name for p in OUT.iterdir()),
       flush=True)
 
@@ -74,7 +74,7 @@ for model in env("MODEL", "qwen2.5vl:3b").split(","):
     subprocess.run(["ollama", "pull", model], check=True, stdout=subprocess.DEVNULL)
     print("pulled", model, flush=True)
     t = time.time()
-    subprocess.run([sys.executable, str(ROOT / "offline" / env("SCRIPT", "ollama_vlm_icl.py")), model,
+    subprocess.run([sys.executable, str(ROOT / "baselines" / env("SCRIPT", "ollama_vlm_icl.py")), model,
                     *env("ARGS", "all").split()], cwd=ROOT, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     print(f"finished {model} in {(time.time() - t) / 3600:.2f} h", flush=True)
 server.terminate()

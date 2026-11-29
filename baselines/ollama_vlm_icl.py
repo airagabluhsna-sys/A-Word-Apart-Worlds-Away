@@ -1,4 +1,4 @@
-"""Multimodal in-context learning across VLM families (local, Ollama, CPU), 2026-11-10.
+"""Multimodal in-context learning across VLM families (Ollama, CPU).
 
 Fine-tuning stores pictures and text in separate directed links that do not compose silently. Is that a property
 of fine-tuning, or do VLMs fail to compose a picture-taught name with a text-taught fact even when both sit in
@@ -25,7 +25,7 @@ E2  real photos (Caltech-101 concepts of seen_never_said/real), worlds of six co
 Answers: greedy generation, the model is asked for one word from a listed set, and the first listed word found in
 the reply is taken. Resumable; one jsonl per model.
 
-    py -3.13 offline/ollama_vlm_icl.py qwen2.5vl:3b [e1|e2|all] [smoke]
+    py -3.13 baselines/ollama_vlm_icl.py qwen2.5vl:3b [e1|e2|all] [smoke]
 """
 
 import base64
@@ -49,7 +49,7 @@ from seen_never_said.teach import data  # noqa: E402
 URL = "http://localhost:11434/api/chat"
 TIER0 = ROOT / "data" / "tier0_pilot"
 REAL = ROOT / "data" / "real_v1"
-OUT = ROOT / "kaggle" / "out" / "offline"
+OUT = ROOT / "outputs" / "offline"
 SIDE = 336                      # image side sent to the model (fewer image tokens on CPU)
 WORLD = 5
 E1_ATTRS = ("diet", "habitat", "color", "legs")

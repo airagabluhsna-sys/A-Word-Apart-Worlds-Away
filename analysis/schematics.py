@@ -1,6 +1,6 @@
 """Illustrated schematics for the paper (vector PDF + PNG), drawn like architecture figures.
 
-    PYTHONIOENCODING=utf-8 py -3.13 report/schematics.py      -> paper/fig/schema_*.pdf/png
+    PYTHONIOENCODING=utf-8 py -3.13 analysis/schematics.py      -> paper/fig/schema_*.pdf/png
 
     schema_teaser    Fig. 1: the use case. Teach by pictures and by text, ask across, see what composes.
     schema_pipeline  Fig. 2: the whole method: controlled creatures -> four regimes -> LoRA on a VLM -> probes.
@@ -8,7 +8,7 @@
     schema_inside    Fig. 6: the VLM unrolled over tokens x layers with every intervention we apply (a),
                      and what becomes readable where (b).
 
-Every number drawn comes from paper/numbers.json (written by report/build.py). All drawing is done in
+Every number drawn comes from paper/numbers.json (written by analysis/build.py). All drawing is done in
 a canvas whose data unit is 0.01 inch, so pictures and boxes keep their proportions.
 """
 

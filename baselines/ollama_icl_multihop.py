@@ -1,4 +1,4 @@
-"""From two hops to three: does the latent failure grow with the number of unwritten hops? (planned 2026-11-12)
+"""From two hops to three: does the latent failure grow with the number of unwritten hops?
 
 Text-only in-context control (seen_never_said/eval/textonly.py) with one more link. Each test creature A has a
 companion B (another test creature, a fixed derangement), stated in a third kind of entry:
@@ -17,8 +17,8 @@ recognition, companion and facts; the chain still has to jump to B's paragraph).
 Prediction (12 Nov): every single link is high; accuracy falls from fact to two to three, with three near
 chance in the split layout; writing the names (chain3) recovers most of it.
 
-    PYTHONIOENCODING=utf-8 py -3.13 offline/ollama_icl_multihop.py qwen2.5:3b-instruct
-    -> kaggle/out/offline/iclmulti_<model>.jsonl (resumable)
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/ollama_icl_multihop.py qwen2.5:3b-instruct
+    -> outputs/offline/iclmulti_<model>.jsonl (resumable)
 """
 
 import json
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "offline"))
+sys.path.insert(0, str(ROOT / "baselines"))
 from ollama_icl import gen, name_of, score  # noqa: E402
 from seen_never_said.eval import textonly as X  # noqa: E402
 from seen_never_said.teach import data  # noqa: E402
@@ -87,7 +87,7 @@ def main(model):
     concepts = data.load_concepts(ROOT / "data" / "tier0_pilot")
     test = [c for c in concepts if c["role"] == "test"]
     comp = companions(test)
-    f = ROOT / "kaggle" / "out" / "offline" / f"iclmulti_{model.replace(':', '_').replace('/', '_')}.jsonl"
+    f = ROOT / "outputs" / "offline" / f"iclmulti_{model.replace(':', '_').replace('/', '_')}.jsonl"
     done = set()
     if f.exists():
         done = {(r["layout"], r["kind"], r["concept"], r["attr"]) for r in map(json.loads, open(f, encoding="utf-8"))}

@@ -11,7 +11,7 @@ Layouts:
 Likelihood probes after each epoch, as for the VLMs: hop1 (description -> name), hop2 (name -> value),
 silent (description -> value), chain (description -> "It is called a kusnib. It eats bread.").
 
-    PYTHONIOENCODING=utf-8 py -3.13 offline/text_lora.py split 4      -> kaggle/out/offline/lora_split.jsonl
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/text_lora.py split 4      -> outputs/offline/lora_split.jsonl
 """
 
 import json
@@ -145,7 +145,7 @@ def main(layout="split", epochs=4, smoke=False):
     ps = probes(concepts)
     if smoke:
         ds, ps = ds[:8], [p for p in ps if p["concept"] == "c_0000"][:5]
-    out = ROOT / "kaggle" / "out" / "offline"
+    out = ROOT / "outputs" / "offline"
     out.mkdir(parents=True, exist_ok=True)
     f = open(out / f"lora_{layout}{'_smoke' if smoke else ''}.jsonl", "w", encoding="utf-8")
     t0 = time.time()

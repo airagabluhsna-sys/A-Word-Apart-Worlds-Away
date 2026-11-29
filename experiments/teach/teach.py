@@ -1,6 +1,6 @@
 """Teaching run on Kaggle (GPU): LoRA or in-context, one regime and seed -- or a batch of such jobs.
 
-Settings come from environment defaults baked in by push.py --set:
+Settings come from environment defaults baked in by launch.py --set:
   REGIME=V|T|S  METHOD=lora|icl|eval|layers|bridge (eval: score adapters of attached runs; layers: layer-wise
   probes and back-patching on one attached S adapter, PAIRS=i-j,... BUDGET_H=8 SAVE_STATES=0)  SEED=0  EPOCHS=8  MASTERY=0.95  RANK=16  LR=2e-4
   MODEL=Qwen/Qwen2.5-VL-3B-Instruct | HuggingFaceTB/SmolVLM2-2.2B-Instruct | any image-text-to-text model  DTYPE=float32  SMOKE=0  FORMAT=1 (distractor format practice)
@@ -135,7 +135,7 @@ def job(OUT):
                  epochs=int(env("EPOCHS", 3)), seed=int(env("SEED", 0)), smoke=env("SMOKE", "0") == "1", log=log)
         return
     if method in ("eval", "mirror", "latent", "bridge"):
-        # score the adapters of finished runs attached as kernel sources (push.py --kernel-source) or a dataset
+        # score the adapters of finished runs attached as kernel sources (launch.py --kernel-source) or a dataset
         import importlib
         mod, name = {"eval": ("evaluate", "evaluate_adapters"), "mirror": ("mirror_job", "mirror_job"),
                      "latent": ("latent_job", "latent_job"), "bridge": ("bridge_job", "bridge_job")}[method]

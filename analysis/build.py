@@ -1,10 +1,10 @@
-"""Build the results site and the paper from the raw outputs in kaggle/out.
+"""Build the results site and the paper from the raw run outputs in outputs/.
 
-    py -3.13 report/build.py            # writes report/site/*.html
+    py -3.13 analysis/build.py            # writes analysis/site/*.html
 
 Every number on the site is computed here from eval.jsonl / eval_adapters.jsonl
 / readout_summary.json, so re-running after new runs land updates all pages.
-Narrative pages live in report/content/*.html with placeholders:
+Narrative pages live in analysis/content/*.html with placeholders:
 
     {{n:key}}   a number or "mean [lo, hi]" string from N (below)
     {{t:key}}   a generated HTML table
@@ -30,10 +30,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "kaggle" / "out"
-CONTENT = ROOT / "report" / "content"
-SITE = ROOT / "report" / "site"
-sys.path.insert(0, str(ROOT / "kaggle"))
+OUT = ROOT / "outputs"
+CONTENT = ROOT / "analysis" / "content"
+SITE = ROOT / "analysis" / "site"
+sys.path.insert(0, str(ROOT / "analysis"))
 sys.path.insert(0, str(ROOT))
 from teach_report import groups as report_groups          # noqa: E402
 from seen_never_said.generator.ontology import VALUES      # noqa: E402
@@ -1161,7 +1161,7 @@ def run_detail(st, r, m):
                   cell(boot(st.cells[(r['id'], f, 'final', g)], True))] for g in gs2], "num small"))
     body = (f'<p class="lede">{esc(r["note"]) or "Training run."}</p>'
             f'<dl class="kv">' + "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in
-                                         {"kernel": r["kernel"], "output": f"kaggle/out/{r['id']}", **cfg}.items()) +
+                                         {"kernel": r["kernel"], "output": f"outputs/{r['id']}", **cfg}.items()) +
             "</dl><h2>Every group, every epoch</h2>"
             "<p>Accuracy on each item group after each epoch (epoch 0 = untaught). Letter-scored groups: "
             "<code>mastery-*</code>, <code>text-*</code>, <code>image-*</code>, <code>B-*</code>, <code>anchor</code>; "
@@ -1217,7 +1217,7 @@ def bridge():
     keys = ("bridge_rep", "bridge_swap", "bridge_relabel", "bridge_lex", "bridge_lexpic", "bridge_visual",
             "bridge_namelens", "bridge_xpatch", "bridge_label")
     cj = OUT / "clip_baseline" / "clip.json"
-    if cj.exists():                     # contrastive dual-encoder reference (report/clip_baseline.py, CPU)
+    if cj.exists():                     # contrastive dual-encoder reference (baselines/clip_baseline.py, CPU)
         rows = []
         for mid, x in json.loads(cj.read_text()).items():
             short = mid.split("/")[1]
@@ -1229,7 +1229,7 @@ def bridge():
         N["clip.chance"] = f2(x["chance"])
         N["clip.attr_chance"] = f2(x["attr_chance"])
         pj = OUT / "clip_baseline" / "probe.json"
-        if pj.exists():                 # attribute directions across modalities (report/clip_probe.py)
+        if pj.exists():                 # attribute directions across modalities (baselines/clip_probe.py)
             for mid, per in json.loads(pj.read_text()).items():
                 short = mid.split("/")[1]
                 N[f"clipprobe.{short}.pic2text"] = f2(np.mean([v["pic2text"] for v in per.values()]))
@@ -1517,7 +1517,10 @@ def fill(text):
 def page(fname, title, body, built):
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fname or (fname.startswith("run-") and h == "runs.html") else ""}>{l}</a>'
                   for h, l in NAV)
-    tpl = (CONTENT / "_template.html").read_text(encoding="utf-8")
+    f = CONTENT / "_template.html"         # narrative pages are optional; without them, run pages use a plain template
+    tpl = f.read_text(encoding="utf-8") if f.exists() else (
+        "<!DOCTYPE html><meta charset=utf-8><title>%TITLE%</title><nav>%NAV%</nav><main>%BODY%</main>"
+        "<footer>built %BUILT%</footer>")
     return (tpl.replace("%TITLE%", esc(title)).replace("%NAV%", nav).replace("%BODY%", body)
             .replace("%BUILT%", built))
 
@@ -1532,12 +1535,16 @@ def main():
     family(st)
     mechanism()
     bridge()
-    from real_report import icl_section, real_section, fixes_section, vlmicl_section   # report/real_report.py
     H = dict(boot=boot, put=put, cell=cell, table=table, paired_diff=paired_diff, bm=bm)
-    icl_section(N, T, H)
-    real_section(N, T, C, H)
-    fixes_section(N, T, H)
-    vlmicl_section(N, T, H)
+    try:                                # real-photo and in-context sections (real_report.py, not in this release)
+        from real_report import icl_section, real_section, fixes_section, vlmicl_section
+    except ImportError:
+        print("real_report.py not found: skipping the real-photo and in-context sections")
+    else:
+        icl_section(N, T, H)
+        real_section(N, T, C, H)
+        fixes_section(N, T, H)
+        vlmicl_section(N, T, H)
     from predictor import hops_section, predictor_section, freq_section, world_section, multihop_section, remedies_section
     hops_section(N, T, H)
     predictor_section(N, T, C, H)
@@ -1559,7 +1566,7 @@ def main():
                      ("data/tier0_pilot/images/S/c_0001/036.png", "s_neetroob.png")):
         shutil.copy(ROOT / src, SITE / "img" / dst)
     for f in ("schema_teaser.png", "schema_pipeline.png", "schema_inside.png", "schema_real.png",
-              "predictor.png"):      # report/schematics.py
+              "predictor.png"):      # analysis/schematics.py
         if (ROOT / "paper" / "fig" / f).exists():
             shutil.copy(ROOT / "paper" / "fig" / f, SITE / "img" / f)
     from PIL import Image
@@ -1600,7 +1607,7 @@ def export_latex():
     A key that does not exist yet prints as a red [pending: key]."""
     out = ROOT / "paper" / "numbers.tex"
     out.parent.mkdir(exist_ok=True)
-    lines_ = ["% generated by report/build.py; do not edit",
+    lines_ = ["% generated by analysis/build.py; do not edit",
               r"\makeatletter",
               r"\newcommand{\N}[1]{\@ifundefined{snsN@#1}{\textcolor{red}{[pending: \detokenize{#1}]}}"
               r"{\csname snsN@#1\endcsname}}"]

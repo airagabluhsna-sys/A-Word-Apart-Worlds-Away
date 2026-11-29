@@ -8,7 +8,7 @@ pictures each, everything visible), leaving the test creature out, and applied t
 and the reverse: class means from the sentences, applied to the held-out pictures (= zero-shot).
 Each modality's mean is removed first (the modality gap, Liang et al. 2022).
 
-    PYTHONIOENCODING=utf-8 py -3.13 report/clip_probe.py        -> kaggle/out/clip_baseline/probe.json
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/clip_probe.py        -> outputs/clip_baseline/probe.json
 """
 
 import json
@@ -20,7 +20,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from report.clip_baseline import MODELS, embed  # noqa: E402
+from baselines.clip_baseline import MODELS, embed  # noqa: E402
 from seen_never_said.generator.lexicon import PREDICATES  # noqa: E402
 from seen_never_said.generator.ontology import VALUES  # noqa: E402
 from seen_never_said.teach import data  # noqa: E402
@@ -74,7 +74,7 @@ def main():
         res[mid] = out
         print(mid, {a: (round(v["within"], 2), round(v["pic2text"], 2), round(v["text2pic"], 2)) for a, v in out.items()},
               flush=True)
-    (ROOT / "kaggle" / "out" / "clip_baseline" / "probe.json").write_text(json.dumps(res, indent=1))
+    (ROOT / "outputs" / "clip_baseline" / "probe.json").write_text(json.dumps(res, indent=1))
 
 
 if __name__ == "__main__":

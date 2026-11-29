@@ -1,4 +1,4 @@
-"""Contrastive dual-encoder reference for the Bridge page (CPU, cached models).
+"""Contrastive dual-encoder (CLIP-style) reference: do pictures and words of a creature meet in one space? (CPU)
 
 For the 30 creatures, the same held-out pictures and nameless descriptions as eval/bridge.rep_prompts:
   retrieval  mean picture embedding -> nearest mean description embedding is the same creature (chance 1/30),
@@ -7,7 +7,7 @@ For the 30 creatures, the same held-out pictures and nameless descriptions as ev
              (visible attributes, the ones a picture can show)
   name       the pseudoword name as text -> nearest creature's pictures (untaught: should be at chance)
 
-    PYTHONIOENCODING=utf-8 py -3.13 report/clip_baseline.py      -> kaggle/out/clip_baseline/clip.json
+    PYTHONIOENCODING=utf-8 py -3.13 baselines/clip_baseline.py      -> outputs/clip_baseline/clip.json
 """
 
 import json
@@ -86,7 +86,7 @@ def main():
                     "name": name, "name_chance": 1 / len(test)}
         print(mid, f"retrieval {retr:.2f}", f"attr {res[mid]['attr_mean']:.2f} (chance {res[mid]['attr_chance']:.2f})",
               {a: round(v["acc"], 2) for a, v in att.items()}, f"name {name:.2f}", flush=True)
-    out = ROOT / "kaggle" / "out" / "clip_baseline"
+    out = ROOT / "outputs" / "clip_baseline"
     out.mkdir(parents=True, exist_ok=True)
     (out / "clip.json").write_text(json.dumps(res, indent=1))
 

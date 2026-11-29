@@ -89,8 +89,8 @@ def test_report_on_synthetic_runs(tmp_path=None):
     import tempfile
     from pathlib import Path
     import importlib.util
-    # loaded by path: the installed kaggle CLI package shadows the kaggle/ folder
-    spec = importlib.util.spec_from_file_location("teach_report", Path(__file__).parents[1] / "kaggle" / "teach_report.py")
+    # loaded by path: analysis/ holds scripts, not a package
+    spec = importlib.util.spec_from_file_location("teach_report", Path(__file__).parents[1] / "analysis" / "teach_report.py")
     rep = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rep)
     cs = _concepts()
